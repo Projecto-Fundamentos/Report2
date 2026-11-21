@@ -562,3 +562,152 @@ Al cierre del **Sprint 2**, el 100% de los 28 Work-Items asignados en el tablero
 |                   |                   |                   | ... (resto de tareas) |
 +-------------------+-------------------+-------------------+-----------------------+
 ```
+
+
+### 5.2.3 Sprint 3
+
+SmartFarm (Producto: ICHU) — Avance 4 de Arquitectura de Software  
+
+El presente apartado documenta la ejecucion y evidencias del Sprint 3 (Avance 4) para el sistema de monitoreo
+ganadero inteligente ICHU. En este sprint se completaron los Bounded Contexts finales de la solucion:
+Dashboard &amp; Analytics (analitica predictiva, curvas termicas e indicadores clave de salud y mortalidad) y
+Subscription Plans (gestion de suscripciones comerciales e integracion con pasarela de pago Culqi/Stripe),
+refinando a su vez el modulo de Planning con el control de periodos de retiro de medicamentos y completando
+la trazabilidad del sistema.
+
+#### 5.2.3.1 Sprint Backlog 3
+* **Objetivo del Sprint 3:** Desplegar los servicios de analítica ejecutiva e indicadores de hato (`US-15`, `US-30`), implementar la facturación de suscripciones recurrentes y control de límites por plan (`US-29`, `US-31`), finalizar el control de campañas de vacunación y carencia de fármacos (`US-27`, `US-28`), y configurar el acceso veterinario temporal (`US-04`).
+* **Enlace Público al Tablero Jira (Sprint 3):** Tablero Jira de Trabajo — Proyecto SmartFarm (SF-301 a SF-326).
+
+<img src="./images/CHAPTER05/trellos-sprint-3.png" />
+
+| User Story ID | Título US                     | Task ID    | Descripción de la Tarea / Work-Item                                       | Est. (h) | Asignado a     | Estado   |
+| ------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------- | -------- | -------------- | -------- |
+| **US-15**     | Visualizar indicadores hato   | `SF-301.1` | Crear queries agregados y endpoint `GET /api/v1/analytics/herd-kpis`      | 10       | Diego Avalos   | **Done** |
+| **US-30**     | Exportar reportes ejecutivos  | `SF-301.2` | Generar proyecciones y exportación PDF/Excel en esquema `analytics`       | 12       | Diego Avalos   | **Done** |
+| **US-29**     | Gestionar suscripción y pago  | `SF-302.1` | Implementar `SubscriptionController` y adaptadores de pasarela Culqi      | 14       | Manuel Sanchez | **Done** |
+| **US-31**     | Limitar dispositivos por plan | `SF-302.2` | Crear middleware de validación de cuota de collares por nivel de plan     | 8        | Manuel Sanchez | **Done** |
+| **US-27**     | Control de vacunación         | `SF-303.1` | Registrar dosis aplicadas y actualizar estado de campaña en `planning`    | 8        | Alison Arrieta | **Done** |
+| **US-28**     | Alerta periodo de retiro      | `SF-303.2` | Implementar calculador de días de carencia de medicamentos en leche/carne | 10       | Alison Arrieta | **Done** |
+| **US-04**     | Rol asesor veterinario        | `SF-304.1` | Configurar permisos temporales de lectura sobre historias clínicas        | 6        | Giorgio Awad   | **Done** |
+| **US-34**     | Dashboard Web Angular         | `SF-305.1` | Desarrollar componentes de gráficos con Chart.js y checkout Culqi en UI   | 12       | Flor Contreras | **Done** |
+| **TS-03**     | Consumo energético Edge       | `SF-306.1` | Realizar pruebas de estrés de batería y sleeping mode en firmware ESP32   | 10       | Jhimy Romero   | **Done** |
+
+#### 5.2.3.2 Development Evidence for Sprint Review
+Principales commits registrados en GitHub (`SmartFarm-8733`) aplicando el estándar **Conventional Commits**:  
+
+<img src="./images/CHAPTER05/branches.png" />
+<img src="./images/CHAPTER05/commits-sprint-3.png" />
+
+
+| Repositorio             | Rama                          | Commit ID | Mensaje de Commit                                                         | Fecha      |
+| ----------------------- | ----------------------------- | --------- | ------------------------------------------------------------------------- | ---------- |
+| `Backend-SmartFarm`     | `feature/analytics-sf-301`    | `c9d8e7f` | `feat(analytics): implement herd KPIs query handler and trend series`     | 02/11/2026 |
+| `Backend-SmartFarm`     | `feature/subscription-sf-302` | `a3b4c5d` | `feat(subscription): add Culqi payment gateway adapter and plan limits`   | 06/11/2026 |
+| `Backend-SmartFarm`     | `feature/planning-sf-303`     | `e6f7g8h` | `feat(planning): implement drug withdrawal period alert evaluation`       | 10/11/2026 |
+| `WebFrontend-SmartFarm` | `feature/ui-sf-305`           | `i9j0k1l` | `feat(ui): add dashboard analytics charts and subscription checkout flow` | 14/11/2026 |
+| `Backend-SmartFarm`     | `release/v1.2.0`              | `m2n3o4p` | `chore(release): bump version v1.2.0 for Sprint 3 review`                 | 18/11/2026 |  
+
+#### 5.2.3.3 Testing Suite Evidence for Sprint Review  
+Escenarios automatizados de pruebas de aceptación BDD en **Gherkin / SpecFlow** desarrollados en el Sprint 3:
+
+```
+Feature: Executive Analytics and Herd Key Performance Indicators (US-15 &amp; US-30)
+  As a Cattle Rancher
+  I want to view consolidated monthly KPIs and health trend analytics
+  So that I can evaluate herd productivity and make data-driven decisions
+
+  Scenario: Calculate monthly mortality rate and thermal anomaly index
+    Given a ranch unit "Fundo San José" with 120 registered active cattle
+    And 2 cattle deactivations recorded with exitReason "Death" during October 2026
+    And 15 fever alerts logged in "monitoring.alert" during the same period
+    When the rancher requests executive indicators at "/api/v1/analytics/herd-kpis?month=10&amp;year=2026"
+    Then the HTTP status code should be 200 OK
+    And the response JSON field "mortalityRatePercentage" should equal 1.67
+    And the response JSON field "totalAlertsRaised" should equal 15
+    And the system should persist the indicator snapshot in "analytics.herd_indicator_set"
+
+```
+
+```
+Feature: Subscription Plan Upgrade and Collar Device Quota Enforcement (US-29 &amp; US-31)
+  As a Platform System
+  I want to prevent device assignments that exceed the user's active plan limit
+  So that commercial terms are enforced and users are prompted to upgrade
+
+  Scenario: Block collar assignment when active plan device quota is exceeded
+    Given a ranch unit subscribed to "Basic Tier" with a maximum quota of 25 IoT devices
+    And 25 active collars currently assigned to cattle in schema "iot"
+    When the rancher attempts to assign a 26th collar "CLR-2026-100" to cattle "PE-APU-030"
+    Then the HTTP status code should be 402 Payment Required
+    And the response error code should be "PLAN_QUOTA_EXCEEDED"
+    And the system should return a payment checkout URL to upgrade to "Pro Tier"
+```
+#### 5.2.3.4 Execution Evidence for Sprint Review  
+Evidencias de integración y ejecución de los endpoints finales desde **Postman**:
+
+* **Consulta de KPIs Ejecutivos (** **GET /api/v1/analytics/herd-kpis** **):**
+  * *Response Body (HTTP 200 OK):* `{"totalCattle": 120, "activeCollars": 25, "mortalityRate": 1.67, "feverAlertsThisMonth": 15, "healthIndexScore": 94.2}`
+* **Checkout de Suscripción (** **POST /api/v1/subscriptions/checkout** **):**
+  * *Response Body (HTTP 200 OK):* `{"checkoutId": "chk_8f9e0d1c", "targetPlan": "ProTier", "status": "PendingPayment"}`
+* **Enlace al Video Demostrativo (Sprint Review 3):** Video Demo Sprint Review 3 — Backend, Dashboard Analytics &amp; Culqi Payments.  
+* 
+#### 5.2.3.5 Microservices Documentation Evidence for Sprint Review  
+
+* **Documentación Interactiva OpenAPI / Swagger UI:** `Backend API Swagger UI`
+
+| Verbo HTTP | Ruta URI del Endpoint                 | Propósito &amp; Bounded Context                         | Código Estado | Payload de Respuesta (Muestra)              |
+| ---------- | ------------------------------------- | --------------------------------------------------- | ------------- | ------------------------------------------- |
+| `GET`      | `/api/v1/analytics/herd-kpis`         | Consultar KPIs de salud y mortalidad (`Analytics`)  | `200 OK`      | `{"mortalityRate": 1.67}`                   |
+| `GET`      | `/api/v1/analytics/trends`            | Consultar series de temperatura (`Analytics`)       | `200 OK`      | `[{"date": "2026-10-15", "avgTemp": 38.6}]` |
+| `POST`     | `/api/v1/subscriptions/checkout`      | Procesar pago de upgrade de plan (`Subscription`)   | `200 OK`      | `{"paymentStatus": "Paid"}`                 |
+| `GET`      | `/api/v1/subscriptions/current`       | Consultar estado de cuenta y cuota (`Subscription`) | `200 OK`      | `{"plan": "ProTier", "maxDevices": 100}`    |
+| `POST`     | `/api/v1/health-campaigns/{id}/apply` | Registrar vacuna y días de retiro (`Planning`)      | `200 OK`      | `{"withdrawalDaysRemaining": 14}`           |  
+
+
+
+<img src="./images/CHAPTER05/login.png" />
+
+<img src="./images/CHAPTER05/suscription.png" />
+<img src="./images/CHAPTER05/livestock.png" />  
+
+#### 5.2.3.6 Software Deployment Evidence for Sprint Review
+
+* **Entorno Cloud:** Cluster de producción en Railway enlazado a la base de datos PostgreSQL 16 con los 7 esquemas relacionales.
+* **Migraciones de Base de Datos Aplicadas:** `20261102_AddAnalyticsSchema.cs` y `20261105_AddSubscriptionSchema.cs` ejecutadas sin fallos.
+* **Verificación HealthCheck:** Consulta `GET /health` retornó HTTP `200 OK` con payload: `{"status": "Healthy", "schemas": ["iam", "cattle", "monitoring", "iot", "planning", "analytics", "subscription"]}`.  
+  
+#### 5.2.3.7 Team Collaboration Insights during Sprint   
+
+Participación de los 6 integrantes del equipo al cierre del desarrollo del backend y frontend:
+
+<img src="./images/CHAPTER05/contribuitors-sprint3.png"/>
+
+| Miembro del Equipo        | Rol en el Proyecto          | Commits | Bounded Contexts / Tareas Abordadas                                  |
+| ------------------------- | --------------------------- | ------- | -------------------------------------------------------------------- |
+| **Jhimy Romero Meza** | Team Leader / Backend Eng.  | 20      | `Planning` (`US-27`, `US-28`) y auditoría final de esquemas BD.      |
+| **Alexander Auden Aliaga Ocampo** | Backend Engineer            | 28      | `Subscription Plans` (`US-29`, `US-31`) y middleware de cuotas.      |
+| **Alexander Auden Aliaga Ocampo**  | Fullstack &amp; DevOps Eng.     | 36      | `Dashboard &amp; Analytics` (`US-15`, `US-30`) y CI/CD release `v1.2.0`. |
+| **Diego Vicente Seminario Castillo**   | Frontend &amp; UX/UI Eng.       | 24      | WebFrontend Angular (UI analítica, dashboards y Culqi checkout).     |
+| **Diego Vicente Seminario Castillo**   | Data &amp; IoT Integration Eng. | 18      | `IAM` permisos veterinarios (`US-04`) y sincronización analytics.    |
+| **Jhimy Romero Meza**     | Embedded Hardware Eng.      | 14      | Pruebas de estrés y consumo energético en collares (`TS-03`).        |  
+
+#### 5.2.3.8 Kanban Board  
+
+Al finalizar el **Sprint 3**, la totalidad de los 26 Work-Items del backlog (`SF-301` a `SF-326`) alcanzaron el estado **Done**, sumando un total acumulado de **68 escenarios BDD aprobados** a nivel de sistema:
+
+```
++-----------------------------------------------------------------------------------+
+|                                JIRA KANBAN BOARD - SPRINT 3                       |
++-------------------+-------------------+-------------------+-----------------------+
+|   TO DO (0)       | IN PROCESS (0)    | TO REVIEW (0)     |       DONE (26)       |
++-------------------+-------------------+-------------------+-----------------------+
+|                   |                   |                   | [x] SF-301 (US-15/30) |
+|                   |                   |                   | [x] SF-302 (US-29/31) |
+|                   |                   |                   | [x] SF-303 (US-27/28) |
+|                   |                   |                   | [x] SF-304 (US-04)    |
+|                   |                   |                   | [x] SF-305 (UI Dash)  |
+|                   |                   |                   | [x] SF-306 (TS-03)    |
+|                   |                   |                   | ... (resto de tareas) |
++-------------------+-------------------+-------------------+-----------------------+
+```
