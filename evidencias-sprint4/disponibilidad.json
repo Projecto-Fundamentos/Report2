@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-04",
+  "comprobaciones": [
+    {
+      "url": "https://ichu2-cattle.onrender.com/health",
+      "status": 200
+    },
+    {
+      "url": "https://ichu2-analytics.onrender.com/health",
+      "status": 200
+    },
+    {
+      "url": "https://ichu-web-service.onrender.com/health",
+      "status": 200
+    },
+    {
+      "url": "https://ichu-smartfarm.web.app/",
+      "status": 200
+    },
+    {
+      "url": "https://ichu-planning-service.onrender.com/health",
+      "status": 200
+    }
+  ]
+}

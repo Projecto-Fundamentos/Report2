@@ -532,7 +532,7 @@ En otra terminal se consulta `http://127.0.0.1:5187/swagger` o se ejecuta el [sc
 Para acreditar el despliegue de nube será necesario conservar el identificador del release y su commit, el resultado de la compilación y las migraciones, la URL HTTPS, una comprobación de salud conectada a PostgreSQL y una lectura posterior al reinicio que demuestre persistencia. La integración con Identity, IoT y notificaciones también deberá verificarse para evaluar el sistema completo. Estos elementos son trabajo pendiente y no se registran como despliegues realizados.
 
 
-#### 5.2.2.7 Team Collaboration Insights during Sprint
+#### 5.3.2.7 Team Collaboration Insights during Sprint
 Métricas de participación del equipo registradas en el repositorio durante el Sprint 2:
 
 | Miembro del Equipo        | Rol en el Proyecto          | Commits | Bounded Contexts / Tareas Abordadas                                             |
@@ -543,7 +543,7 @@ Métricas de participación del equipo registradas en el repositorio durante el 
 | **Romero Meza Jhimy**   | Frontend &amp; UX/UI Eng.       | 21      | WebFrontend Angular (`US-33` vistas de inventario y mapas).                     |
 | **Alex Aliaga**   | Data &amp; IoT Integration Eng. | 19      | `IoT Assets` (`US-11`, `US-12`) y sincronización asíncrona de Edge Gateway.     |
 | **Jhimy Romero Meza**     | Embedded Hardware Eng.      | 15      | Prototipo firmware ESP32 (`TS-02` optimización energética BLE/Wi-Fi).           |
-#### 5.2.2.8 Kanban Board  
+#### 5.3.2.8 Kanban Board
 
 Al cierre del **Sprint 2**, el 100% de los 28 Work-Items asignados en el tablero Jira (`SF-201` a `SF-228`) se movieron a la columna **Done**, cumpliendo con la Definición de Terminado (*Definition of Done*) y la cobertura de pruebas de aceptación BDD (56 escenarios aprobados).
 
@@ -563,151 +563,204 @@ Al cierre del **Sprint 2**, el 100% de los 28 Work-Items asignados en el tablero
 +-------------------+-------------------+-------------------+-----------------------+
 ```
 
+### 5.3.3 Sprint 3
 
-### 5.2.3 Sprint 3
+El Avance 4 de ICHU documentó el trabajo sobre analítica del hato, suscripciones y planificación sanitaria. Las capturas de esta sección provienen de la actualización del informe del 21 de noviembre. [Registro del Avance 4](https://github.com/Projecto-Fundamentos/Report2/commit/040577e).
 
-SmartFarm (Producto: ICHU) — Avance 4 de Arquitectura de Software  
+#### 5.3.3.1 Sprint Backlog 3
 
-El presente apartado documenta la ejecucion y evidencias del Sprint 3 (Avance 4) para el sistema de monitoreo
-ganadero inteligente ICHU. En este sprint se completaron los Bounded Contexts finales de la solucion:
-Dashboard &amp; Analytics (analitica predictiva, curvas termicas e indicadores clave de salud y mortalidad) y
-Subscription Plans (gestion de suscripciones comerciales e integracion con pasarela de pago Culqi/Stripe),
-refinando a su vez el modulo de Planning con el control de periodos de retiro de medicamentos y completando
-la trazabilidad del sistema.
+| Frente | Alcance registrado en el Avance 4 |
+| --- | --- |
+| Dashboard & Analytics | Indicadores de salud y mortalidad, tendencias y reportes ejecutivos. |
+| Subscription Plans | Comparación de planes, suscripción, límites de dispositivos y flujo de pago. |
+| Planning | Campañas sanitarias y seguimiento de periodos de retiro. |
+| Acceso veterinario | Permisos sobre los registros de la unidad productiva. |
+| Interfaz web e IoT | Presentación de los indicadores y evaluación del consumo de los collares. |
 
-#### 5.2.3.1 Sprint Backlog 3
-* **Objetivo del Sprint 3:** Desplegar los servicios de analítica ejecutiva e indicadores de hato (`US-15`, `US-30`), implementar la facturación de suscripciones recurrentes y control de límites por plan (`US-29`, `US-31`), finalizar el control de campañas de vacunación y carencia de fármacos (`US-27`, `US-28`), y configurar el acceso veterinario temporal (`US-04`).
-* **Enlace Público al Tablero Jira (Sprint 3):** Tablero Jira de Trabajo — Proyecto SmartFarm (SF-301 a SF-326).
+![Tablero registrado en el Sprint 3](./images/CHAPTER05/trellos-sprint-3.png)
 
-<img src="./images/CHAPTER05/trellos-sprint-3.png" />
+#### 5.3.3.2 Development Evidence for Sprint Review
 
-| User Story ID | Título US                     | Task ID    | Descripción de la Tarea / Work-Item                                       | Est. (h) | Asignado a     | Estado   |
-| ------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------- | -------- | -------------- | -------- |
-| **US-15**     | Visualizar indicadores hato   | `SF-301.1` | Crear queries agregados y endpoint `GET /api/v1/analytics/herd-kpis`      | 10       | Diego Avalos   | **Done** |
-| **US-30**     | Exportar reportes ejecutivos  | `SF-301.2` | Generar proyecciones y exportación PDF/Excel en esquema `analytics`       | 12       | Diego Avalos   | **Done** |
-| **US-29**     | Gestionar suscripción y pago  | `SF-302.1` | Implementar `SubscriptionController` y adaptadores de pasarela Culqi      | 14       | Manuel Sanchez | **Done** |
-| **US-31**     | Limitar dispositivos por plan | `SF-302.2` | Crear middleware de validación de cuota de collares por nivel de plan     | 8        | Manuel Sanchez | **Done** |
-| **US-27**     | Control de vacunación         | `SF-303.1` | Registrar dosis aplicadas y actualizar estado de campaña en `planning`    | 8        | Alison Arrieta | **Done** |
-| **US-28**     | Alerta periodo de retiro      | `SF-303.2` | Implementar calculador de días de carencia de medicamentos en leche/carne | 10       | Alison Arrieta | **Done** |
-| **US-04**     | Rol asesor veterinario        | `SF-304.1` | Configurar permisos temporales de lectura sobre historias clínicas        | 6        | Giorgio Awad   | **Done** |
-| **US-34**     | Dashboard Web Angular         | `SF-305.1` | Desarrollar componentes de gráficos con Chart.js y checkout Culqi en UI   | 12       | Flor Contreras | **Done** |
-| **TS-03**     | Consumo energético Edge       | `SF-306.1` | Realizar pruebas de estrés de batería y sleeping mode en firmware ESP32   | 10       | Jhimy Romero   | **Done** |
+El historial del informe conserva las capturas de ramas y commits presentadas en el Avance 4. Para la versión desplegada al cierre, el Sprint 4 enlaza las revisiones identificables de cada repositorio.
 
-#### 5.2.3.2 Development Evidence for Sprint Review
-Principales commits registrados en GitHub (`SmartFarm-8733`) aplicando el estándar **Conventional Commits**:  
+![Ramas documentadas en el Sprint 3](./images/CHAPTER05/branches.png)
 
-<img src="./images/CHAPTER05/branches.png" />
-<img src="./images/CHAPTER05/commits-sprint-3.png" />
+![Commits documentados en el Sprint 3](./images/CHAPTER05/commits-sprint-3.png)
 
+#### 5.3.3.3 Testing Suite Evidence for Sprint Review
 
-| Repositorio             | Rama                          | Commit ID | Mensaje de Commit                                                         | Fecha      |
-| ----------------------- | ----------------------------- | --------- | ------------------------------------------------------------------------- | ---------- |
-| `Backend-SmartFarm`     | `feature/analytics-sf-301`    | `c9d8e7f` | `feat(analytics): implement herd KPIs query handler and trend series`     | 02/11/2026 |
-| `Backend-SmartFarm`     | `feature/subscription-sf-302` | `a3b4c5d` | `feat(subscription): add Culqi payment gateway adapter and plan limits`   | 06/11/2026 |
-| `Backend-SmartFarm`     | `feature/planning-sf-303`     | `e6f7g8h` | `feat(planning): implement drug withdrawal period alert evaluation`       | 10/11/2026 |
-| `WebFrontend-SmartFarm` | `feature/ui-sf-305`           | `i9j0k1l` | `feat(ui): add dashboard analytics charts and subscription checkout flow` | 14/11/2026 |
-| `Backend-SmartFarm`     | `release/v1.2.0`              | `m2n3o4p` | `chore(release): bump version v1.2.0 for Sprint 3 review`                 | 18/11/2026 |  
+El Avance 4 planteó dos escenarios de aceptación: calcular indicadores mensuales del hato y controlar el número de collares según el plan. El resultado automatizado de ese sprint queda sin corroborar. La corrida de Planning respaldada por un archivo TRX corresponde al Sprint 4.
 
-#### 5.2.3.3 Testing Suite Evidence for Sprint Review  
-Escenarios automatizados de pruebas de aceptación BDD en **Gherkin / SpecFlow** desarrollados en el Sprint 3:
+#### 5.3.3.4 Execution Evidence for Sprint Review
 
+Las capturas del Avance 4 registran las vistas de acceso, suscripción y ganado. La evidencia disponible corresponde a la ejecución visual de la interfaz.
+
+![Inicio de sesión en ICHU](./images/CHAPTER05/login.png)
+
+![Vista de suscripción del Avance 4](./images/CHAPTER05/suscription.png)
+
+![Vista de ganado del Avance 4](./images/CHAPTER05/livestock.png)
+
+#### 5.3.3.5 Microservices Documentation Evidence for Sprint Review
+
+Estas rutas provienen del contrato publicado del backend compartido y sirven como referencia vigente para los módulos del Avance 4. [OpenAPI del backend compartido](https://ichu-web-service.onrender.com/openapi/v1.json).
+
+| Operación | Ruta | Propósito |
+| --- | --- | --- |
+| `GET` | `/api/v1/ranches/{ranchId}/dashboard` | Consultar el panel de la unidad productiva. |
+| `GET` | `/api/v1/analytics/portfolio` | Consultar los indicadores del portafolio. |
+| `GET` | `/api/v1/ranches/{ranchId}/subscriptions` | Consultar las suscripciones de la unidad. |
+| `POST` | `/api/v1/ranches/{ranchId}/subscriptions/{subscriptionId}/checkout-sessions` | Crear una sesión de pago. |
+| `GET` | `/api/v1/ranches/{ranchId}/planning-campaigns` | Consultar campañas sanitarias. |
+| `GET` | `/api/v1/ranches/{ranchId}/withdrawal-periods` | Consultar periodos de retiro registrados. |
+
+#### 5.3.3.6 Software Deployment Evidence for Sprint Review
+
+Las capturas conservan el estado de la aplicación durante el Avance 4. Los destinos HTTPS y las respuestas HTTP comprobadas para la entrega final se detallan en la sección 5.3.4.6.
+
+#### 5.3.3.7 Team Collaboration Insights during Sprint
+
+El equipo está integrado por Alexander Auden Aliaga Ocampo, Jhimy Pool Romero Meza y Diego Vicente Seminario Castillo. Jhimy publicó la documentación de este avance y sus capturas. La sección 5.3.4.7 registra los aportes posteriores con sus fuentes. [Portada y equipo](./README.md) · [Actualización del Sprint 3](https://github.com/Projecto-Fundamentos/Report2/commit/040577e).
+
+![Captura de actividad de colaboradores del Sprint 3](./images/CHAPTER05/contribuitors-sprint3.png)
+
+#### 5.3.3.8 Kanban Board
+
+La captura histórica del tablero se conserva en 5.3.3.1. El conteo final de tarjetas y sus transiciones queda sin verificar.
+
+### 5.3.4 Sprint 4
+
+La entrega final de ICHU recoge la publicación del portal web y la extracción de Planning, Cattle Information y Dashboard Analytics del backend compartido. El corte de la evidencia es el 4 de diciembre de 2026.
+
+#### 5.3.4.1 Sprint Backlog 4
+
+| Trabajo | Criterio de cierre | Evidencia |
+| --- | --- | --- |
+| Extraer Planning | Conservar las operaciones del contexto y ejecutarlo en un proceso con base de datos propia. | Repositorio independiente, contrato con 16 operaciones y ejecución local con PostgreSQL. |
+| Publicar Planning | Exponer la API y su documentación por HTTPS. | Servicio en Render, documentación OpenAPI y comprobaciones HTTP públicas. |
+| Publicar Cattle Information y Dashboard Analytics | Disponer de un servicio HTTPS por contexto. | Proyectos separados y dos URLs de salud con HTTP `200`. |
+| Documentar la aplicación web | Registrar los flujos visibles de hato, salud, producción y cuenta. | Portal en Firebase Hosting y capturas del 3 de diciembre. |
+| Completar evidencia de integración | Validar operaciones de negocio autenticadas sobre los servicios separados en la nube. | Pendiente de una corrida con credenciales y datos de prueba en ese entorno. |
+
+#### 5.3.4.2 Development Evidence for Sprint Review
+
+| Componente | Cambio | Referencia |
+| --- | --- | --- |
+| Backend compartido | Fuente de los bounded contexts y de los contratos usados por el portal. | [ichu-web-service](https://github.com/five-smart-farm-creators/ichu-web-service) |
+| Planning | Extracción a ASP.NET Core sobre .NET 10, imagen Docker y migraciones de PostgreSQL propias. | [PR #1](https://github.com/Projecto-Fundamentos/ichu-planning-service/pull/1) |
+| Planning | Ajuste del puerto y comprobación de salud de Render. | [PR #2](https://github.com/Projecto-Fundamentos/ichu-planning-service/pull/2) |
+| Planning | Conciliación del historial de migraciones inicial para la base existente. | [PR #3](https://github.com/Projecto-Fundamentos/ichu-planning-service/pull/3) · [Revisión `c6572f8`](https://github.com/Projecto-Fundamentos/ichu-planning-service/commit/c6572f8e1887ea77340fa32aa51af039b53aca50) |
+| Cattle Information y Dashboard Analytics | Dos proyectos desplegables con configuración de Render y ajustes del esquema de autenticación Firebase. | [ichu-microservice2](https://github.com/Projecto-Fundamentos/ichu-microservice2) · [Revisión `f550336`](https://github.com/Projecto-Fundamentos/ichu-microservice2/commit/f550336) |
+| Frontend | SPA Angular con las vistas de administración ganadera y acceso a la API compartida. | [ichu-web-app](https://github.com/five-smart-farm-creators/ichu-web-app) · [Portal ICHU](https://ichu-smartfarm.web.app/) |
+
+#### 5.3.4.3 Testing Suite Evidence for Sprint Review
+
+| Verificación | Entorno | Resultado |
+| --- | --- | --- |
+| Suite de Planning | Local, con PostgreSQL y dependencias externas controladas para las pruebas HTTP | 104 pruebas aprobadas, 0 fallidas y 0 omitidas. Incluye 97 pruebas del contexto y 7 del servicio independiente. |
+| Disponibilidad y autorización de Planning | Render, HTTPS, sin credenciales | 5 consultas públicas respondieron `200`. Las 16 operaciones protegidas respondieron `401` sin token Bearer. |
+| Disponibilidad de Cattle Information y Dashboard Analytics | Render, HTTPS | Cada `GET /health` respondió `200`. El alcance de esta prueba es la comprobación de salud configurada por cada servicio. |
+
+[Resumen de la corrida local](./evidencias-sprint4/planning-pruebas.json) · [Comprobaciones HTTPS de Planning](./evidencias-sprint4/planning-https.json) · [Comprobaciones públicas del 4 de diciembre](./evidencias-sprint4/disponibilidad.json).
+
+#### 5.3.4.4 Execution Evidence for Sprint Review
+
+Las capturas del 3 de diciembre corresponden al portal de demostración. Muestran el estado observado en la unidad productiva y los controles disponibles para el administrador ganadero.
+
+| Área | Resultado observado |
+| --- | --- |
+| Hato | El panel muestra los indicadores del periodo. El listado contiene un animal activo sin lote. El mapa muestra el estado de última posición conocida y el inventario registra un collar disponible sin asignación ni reportes. |
+| Salud | El monitoreo señala la ausencia de lecturas y la bandeja aparece sin alertas. El historial clínico solicita seleccionar un animal. |
+| Planificación sanitaria | El calendario muestra la vista mensual, el acceso a la agenda, el botón para programar y las secciones de recordatorios, actividades próximas y atrasadas. En la captura estas secciones están vacías. |
+| Producción y reportes | Reproducción solicita seleccionar una hembra. Nutrición solicita seleccionar un lote. Reportes presenta las vistas de tendencias, curva epidemiológica y reporte ejecutivo. |
+| Suscripciones y cuenta | La comparación muestra los planes Básico, Estándar y Pro. La suscripción de demostración figura pendiente. La vista de cuenta muestra el estado de verificación y el acceso a la unidad productiva. |
+
+![Mi hato con indicadores del periodo](./images/CHAPTER05/sprint-4/01-mi-hato.png)
+
+![Listado de animales y filtros de búsqueda](./images/CHAPTER05/sprint-4/02-animales.png)
+
+![Mapa de zonas de pastoreo y últimas posiciones conocidas](./images/CHAPTER05/sprint-4/03-ubicacion.png)
+
+![Inventario de dispositivos IoT](./images/CHAPTER05/sprint-4/04-dispositivos.png)
+
+![Monitoreo del hato sin lecturas registradas](./images/CHAPTER05/sprint-4/05-monitoreo.png)
+
+![Bandeja de alertas y filtros](./images/CHAPTER05/sprint-4/06-alertas.png)
+
+![Selección de animal, periodo y tipo de historial clínico](./images/CHAPTER05/sprint-4/07-historial-clinico.png)
+
+![Calendario de planificación sanitaria y recordatorios](./images/CHAPTER05/sprint-4/08-planificacion.png)
+
+![Selector de hembra para el historial reproductivo](./images/CHAPTER05/sprint-4/09-reproduccion.png)
+
+![Selector de lote para el plan nutricional](./images/CHAPTER05/sprint-4/10-nutricion.png)
+
+![Reportes de tendencias, curva epidemiológica y resumen ejecutivo](./images/CHAPTER05/sprint-4/11-reportes.png)
+
+![Comparación de planes Básico, Estándar y Pro](./images/CHAPTER05/sprint-4/13-planes.png)
+
+#### 5.3.4.5 Microservices Documentation Evidence for Sprint Review
+
+Planning conserva 16 operaciones en 11 rutas de negocio. El contrato detalla parámetros, esquemas, respuestas y autenticación. [Swagger UI](https://ichu-planning-service.onrender.com/swagger/index.html) · [Contrato OpenAPI](https://ichu-planning-service.onrender.com/openapi/contract.json).
+
+| Métodos | Ruta bajo `/api/v1` | Recurso |
+| --- | --- | --- |
+| `GET`, `POST` | `/lots/{lotId}/nutrition-plans` | Planes nutricionales del lote. |
+| `GET` | `/lots/{lotId}/nutrition-plans/current` | Plan nutricional vigente. |
+| `GET` | `/planned-activities/{activityId}` | Detalle de actividad. |
+| `POST` | `/ranches/{ranchId}/planned-activities` | Programación de actividad. |
+| `GET`, `POST` | `/planned-activities/{activityId}/applications` | Aplicaciones registradas por actividad. |
+| `GET`, `POST` | `/planned-activities/{activityId}/follow-ups` | Seguimientos de actividad. |
+| `GET` | `/ranches/{ranchId}/calendar` | Calendario de la unidad productiva. |
+| `GET`, `POST` | `/ranches/{ranchId}/planning-campaigns` | Campañas sanitarias. |
+| `GET` | `/planning-campaigns/{campaignId}` | Detalle de campaña. |
+| `GET` | `/ranches/{ranchId}/planning-reminders` | Recordatorios próximos. |
+| `GET`, `POST` | `/ranches/{ranchId}/withdrawal-periods` | Registro y consulta de periodos de retiro. |
+
+El código de los servicios de ganado y analítica está en los proyectos [Cattle Information](https://github.com/Projecto-Fundamentos/ichu-microservice2/tree/main/Microservices/CattleInformation) y [Dashboard Analytics](https://github.com/Projecto-Fundamentos/ichu-microservice2/tree/main/Microservices/DashboardAnalytics).
+
+#### 5.3.4.6 Software Deployment Evidence for Sprint Review
+
+| Componente | Plataforma y verificación | HTTP al 4/12/2026 |
+| --- | --- | --- |
+| Portal ICHU | Firebase Hosting · [Página de entrada](https://ichu-smartfarm.web.app/) | `200` |
+| Backend compartido | Render · [Health](https://ichu-web-service.onrender.com/health) | `200` |
+| Planning | Render · [Health](https://ichu-planning-service.onrender.com/health) | `200` |
+| Cattle Information | Render · [Health](https://ichu2-cattle.onrender.com/health) | `200` |
+| Dashboard Analytics | Render · [Health](https://ichu2-analytics.onrender.com/health) | `200` |
+
+#### 5.3.4.7 Team Collaboration Insights during Sprint
+
+| Integrante | Aporte con evidencia |
+| --- | --- |
+| Alexander Auden Aliaga Ocampo | Extracción, validación local y publicación HTTPS de Planning. [Historial de Planning](https://github.com/Projecto-Fundamentos/ichu-planning-service/commits/main/) |
+| Diego Vicente Seminario Castillo | Publicación de Cattle Information y Dashboard Analytics, configuración de Render y ajustes de autenticación. [Historial de ichu-microservice2](https://github.com/Projecto-Fundamentos/ichu-microservice2/commits/main/) |
+| Jhimy Pool Romero Meza | Publicación del Avance 4 en Report2 y coordinación de la distribución de contextos para la entrega final. [Avance 4](https://github.com/Projecto-Fundamentos/Report2/commit/040577e) |
+
+#### 5.3.4.8 Kanban Board
+
+| Estado al cierre | Trabajo |
+| --- | --- |
+| Verificado | Publicación HTTPS del portal, disponibilidad de los tres microservicios, contrato y pruebas locales de Planning. |
+| Por validar | Flujos de negocio autenticados en los tres servicios desplegados y consumo directo de los servicios independientes desde el portal. |
+
+## 5.4 MicroServices Deployment
+
+### 5.4.1 Cloud Architecture Diagrams
+
+```text
+Navegador
+  └─ HTTPS → ICHU Web (Angular · Firebase Hosting)
+               └─ HTTPS /api/v1 → Backend compartido (Render)
+
+Cliente API
+  ├─ HTTPS → Planning (Render) → PostgreSQL propio, esquema planning
+  ├─ HTTPS → Cattle Information (Render)
+  └─ HTTPS → Dashboard Analytics (Render)
 ```
-Feature: Executive Analytics and Herd Key Performance Indicators (US-15 &amp; US-30)
-  As a Cattle Rancher
-  I want to view consolidated monthly KPIs and health trend analytics
-  So that I can evaluate herd productivity and make data-driven decisions
 
-  Scenario: Calculate monthly mortality rate and thermal anomaly index
-    Given a ranch unit "Fundo San José" with 120 registered active cattle
-    And 2 cattle deactivations recorded with exitReason "Death" during October 2026
-    And 15 fever alerts logged in "monitoring.alert" during the same period
-    When the rancher requests executive indicators at "/api/v1/analytics/herd-kpis?month=10&amp;year=2026"
-    Then the HTTP status code should be 200 OK
-    And the response JSON field "mortalityRatePercentage" should equal 1.67
-    And the response JSON field "totalAlertsRaised" should equal 15
-    And the system should persist the indicator snapshot in "analytics.herd_indicator_set"
+La configuración pública del portal conserva el backend compartido como URL base. Las tres publicaciones independientes pueden comprobarse desde sus propias URLs. [Configuración del portal](https://ichu-smartfarm.web.app/config.json).
 
-```
+### 5.4.2 Cloud Architecture Deployment
 
-```
-Feature: Subscription Plan Upgrade and Collar Device Quota Enforcement (US-29 &amp; US-31)
-  As a Platform System
-  I want to prevent device assignments that exceed the user's active plan limit
-  So that commercial terms are enforced and users are prompted to upgrade
-
-  Scenario: Block collar assignment when active plan device quota is exceeded
-    Given a ranch unit subscribed to "Basic Tier" with a maximum quota of 25 IoT devices
-    And 25 active collars currently assigned to cattle in schema "iot"
-    When the rancher attempts to assign a 26th collar "CLR-2026-100" to cattle "PE-APU-030"
-    Then the HTTP status code should be 402 Payment Required
-    And the response error code should be "PLAN_QUOTA_EXCEEDED"
-    And the system should return a payment checkout URL to upgrade to "Pro Tier"
-```
-#### 5.2.3.4 Execution Evidence for Sprint Review  
-Evidencias de integración y ejecución de los endpoints finales desde **Postman**:
-
-* **Consulta de KPIs Ejecutivos (** **GET /api/v1/analytics/herd-kpis** **):**
-  * *Response Body (HTTP 200 OK):* `{"totalCattle": 120, "activeCollars": 25, "mortalityRate": 1.67, "feverAlertsThisMonth": 15, "healthIndexScore": 94.2}`
-* **Checkout de Suscripción (** **POST /api/v1/subscriptions/checkout** **):**
-  * *Response Body (HTTP 200 OK):* `{"checkoutId": "chk_8f9e0d1c", "targetPlan": "ProTier", "status": "PendingPayment"}`
-* **Enlace al Video Demostrativo (Sprint Review 3):** Video Demo Sprint Review 3 — Backend, Dashboard Analytics &amp; Culqi Payments.  
-* 
-#### 5.2.3.5 Microservices Documentation Evidence for Sprint Review  
-
-* **Documentación Interactiva OpenAPI / Swagger UI:** `Backend API Swagger UI`
-
-| Verbo HTTP | Ruta URI del Endpoint                 | Propósito &amp; Bounded Context                         | Código Estado | Payload de Respuesta (Muestra)              |
-| ---------- | ------------------------------------- | --------------------------------------------------- | ------------- | ------------------------------------------- |
-| `GET`      | `/api/v1/analytics/herd-kpis`         | Consultar KPIs de salud y mortalidad (`Analytics`)  | `200 OK`      | `{"mortalityRate": 1.67}`                   |
-| `GET`      | `/api/v1/analytics/trends`            | Consultar series de temperatura (`Analytics`)       | `200 OK`      | `[{"date": "2026-10-15", "avgTemp": 38.6}]` |
-| `POST`     | `/api/v1/subscriptions/checkout`      | Procesar pago de upgrade de plan (`Subscription`)   | `200 OK`      | `{"paymentStatus": "Paid"}`                 |
-| `GET`      | `/api/v1/subscriptions/current`       | Consultar estado de cuenta y cuota (`Subscription`) | `200 OK`      | `{"plan": "ProTier", "maxDevices": 100}`    |
-| `POST`     | `/api/v1/health-campaigns/{id}/apply` | Registrar vacuna y días de retiro (`Planning`)      | `200 OK`      | `{"withdrawalDaysRemaining": 14}`           |  
-
-
-
-<img src="./images/CHAPTER05/login.png" />
-
-<img src="./images/CHAPTER05/suscription.png" />
-<img src="./images/CHAPTER05/livestock.png" />  
-
-#### 5.2.3.6 Software Deployment Evidence for Sprint Review
-
-* **Entorno Cloud:** Cluster de producción en Railway enlazado a la base de datos PostgreSQL 16 con los 7 esquemas relacionales.
-* **Migraciones de Base de Datos Aplicadas:** `20261102_AddAnalyticsSchema.cs` y `20261105_AddSubscriptionSchema.cs` ejecutadas sin fallos.
-* **Verificación HealthCheck:** Consulta `GET /health` retornó HTTP `200 OK` con payload: `{"status": "Healthy", "schemas": ["iam", "cattle", "monitoring", "iot", "planning", "analytics", "subscription"]}`.  
-  
-#### 5.2.3.7 Team Collaboration Insights during Sprint   
-
-Participación de los 6 integrantes del equipo al cierre del desarrollo del backend y frontend:
-
-<img src="./images/CHAPTER05/contribuitors-sprint3.png"/>
-
-| Miembro del Equipo        | Rol en el Proyecto          | Commits | Bounded Contexts / Tareas Abordadas                                  |
-| ------------------------- | --------------------------- | ------- | -------------------------------------------------------------------- |
-| **Jhimy Romero Meza** | Team Leader / Backend Eng.  | 20      | `Planning` (`US-27`, `US-28`) y auditoría final de esquemas BD.      |
-| **Alexander Auden Aliaga Ocampo** | Backend Engineer            | 28      | `Subscription Plans` (`US-29`, `US-31`) y middleware de cuotas.      |
-| **Alexander Auden Aliaga Ocampo**  | Fullstack &amp; DevOps Eng.     | 36      | `Dashboard &amp; Analytics` (`US-15`, `US-30`) y CI/CD release `v1.2.0`. |
-| **Diego Vicente Seminario Castillo**   | Frontend &amp; UX/UI Eng.       | 24      | WebFrontend Angular (UI analítica, dashboards y Culqi checkout).     |
-| **Diego Vicente Seminario Castillo**   | Data &amp; IoT Integration Eng. | 18      | `IAM` permisos veterinarios (`US-04`) y sincronización analytics.    |
-| **Jhimy Romero Meza**     | Embedded Hardware Eng.      | 14      | Pruebas de estrés y consumo energético en collares (`TS-03`).        |  
-
-#### 5.2.3.8 Kanban Board  
-
-Al finalizar el **Sprint 3**, la totalidad de los 26 Work-Items del backlog (`SF-301` a `SF-326`) alcanzaron el estado **Done**, sumando un total acumulado de **68 escenarios BDD aprobados** a nivel de sistema:
-
-```
-+-----------------------------------------------------------------------------------+
-|                                JIRA KANBAN BOARD - SPRINT 3                       |
-+-------------------+-------------------+-------------------+-----------------------+
-|   TO DO (0)       | IN PROCESS (0)    | TO REVIEW (0)     |       DONE (26)       |
-+-------------------+-------------------+-------------------+-----------------------+
-|                   |                   |                   | [x] SF-301 (US-15/30) |
-|                   |                   |                   | [x] SF-302 (US-29/31) |
-|                   |                   |                   | [x] SF-303 (US-27/28) |
-|                   |                   |                   | [x] SF-304 (US-04)    |
-|                   |                   |                   | [x] SF-305 (UI Dash)  |
-|                   |                   |                   | [x] SF-306 (TS-03)    |
-|                   |                   |                   | ... (resto de tareas) |
-+-------------------+-------------------+-------------------+-----------------------+
-```
+Firebase Hosting sirve la aplicación Angular. El backend compartido y los servicios independientes se publicaron en Render. Planning usa Docker, un puerto configurado mediante `PORT` y PostgreSQL 17 con el esquema `planning`. Render usa `/health` para la comprobación de disponibilidad. Planning también publica `/health/live` para comprobar la respuesta del proceso. [Repositorio y configuración de Planning](https://github.com/Projecto-Fundamentos/ichu-planning-service) · [Configuración de Cattle Information y Dashboard Analytics](https://github.com/Projecto-Fundamentos/ichu-microservice2/blob/main/render.yaml).

@@ -1,0 +1,428 @@
+{
+  "fecha": "2026-12-03",
+  "revision": "c6572f8e1887ea77340fa32aa51af039b53aca50",
+  "entorno": "Local, PostgreSQL y dependencias externas controladas",
+  "total": 104,
+  "ejecutadas": 104,
+  "aprobadas": 104,
+  "fallidas": 0,
+  "omitidas": 0,
+  "pruebas": [
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanCommandServiceTests.Register_OverlappingBoundedPlan_IsRefusedAndTheStoredPlansStayAsTheyWere",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.BlankNameIsRejected(name: \"   \")",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_WithoutReadAccess_AreForbidden",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.Schedule_WithoutAVerifiedAccount_IsForbiddenAndSavesNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityQueryServiceTests.GetActivity_OfAnUnknownIdentifier_IsNotFound",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_ForARanchActivityPartlyApplied_CountTheAnimalsStillPending",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationItemWithoutFeedIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.PlanningResourceTransformTests.ScheduleCommandTypesTheCampaignIdentifierOfTheRequest",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_WithWholeDaysInRange_IsKept(days: 1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.Schedule_WithAnAnimalOfAnotherRanch_IsNotFound",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.CloseBeforeOnTheStartDayIsRefusedAsOverlap",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_DueAtOrBeforeTheActivity_IsRejectedAndKeepsNoFollowUp(daysAfterActivity: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_WithANonUtcDueInstant_IsRejectedAndKeepsNoFollowUp(daysAfterActivity: -1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_ForAnActivityAfterTheLeadTime_IsFalse",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.Create_WithoutATitle_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.RecordApplication_ForThePlannedAnimal_IsSavedWithTheActivity",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.MissingToken_IsRejectedForAllSixteenOperations",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_OfACampaign_CarryItsKind",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningCampaignTests.Create_WithAnEndBeforeTheStart_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.ReadAndClinicalGrants_DoNotPermitCampaignManagement",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.OverlapsSharesDaysAndTreatsAMissingEndAsOpen",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.ConcurrencyFailure_ReturnsLocalizedProblemWithoutResourceResolutionFailure",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_WithLeadDaysOutsideOneToThirty_AreRejected(leadDays: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.Schedule_AddsTheActivityAndCompletesTheUnitOfWork",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.OpenPlanAfterABoundedPlanIsAcceptedWithoutEndingIt",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_ForAPendingActivityFromNowUntilTheLeadTimeEnds_IsTrue(daysAhead: 3)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_ForAPendingActivityFromNowUntilTheLeadTimeEnds_IsTrue(daysAhead: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_WithANonUtcDueInstant_IsRejectedAndKeepsNoFollowUp(daysAfterActivity: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityQueryServiceTests.Calendar_EndingBeforeItStarts_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.RecordApplication_WithoutClinicalPermission_IsForbidden",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.OneDayPlanEndingOnItsStartIsAccepted",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Resources.PlanningMessagesTests.EveryErrorHasItsOwnMessageInsteadOfFallingBackToItsCode",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationItemWithoutKnownKindIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.PlanningResourceTransformTests.ActivityResourceExposesItsCampaignAsAPlainIdentifier",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityQueryServiceTests.GetApplications_ListsTheRecordsInApplicationOrder",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.BlankNameIsRejected(name: null)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_WhenNoAnimalIsPending_IsFalse",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.TargetDailyGainOutsideItsRangeIsRejected(gain: 3.5)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.RejectedTokenAndUnavailableIam_DoNotGrantAccess",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.ChangeOnTheSameDayAsTheOpenPlanIsRefusedAndEndsNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.PlanWithoutItemsIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityQueryServiceTests.Calendar_WithoutReadAccess_IsForbidden",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.CloseBeforeEndsAnOpenPlanTheDayBeforeTheChange",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.TargetDailyGainOutsideItsRangeIsRejected(gain: -0.5)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.WithdrawalPeriodCommandServiceTests.Record_ForAnAnimalOfTheRanch_IsSaved",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_ForAnActivityBeforeNow_IsFalse",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Resources.PlanningMessagesTests.SpanishFileTranslatesEveryEnglishMessage",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.NotesLongerThanTheLimitAreRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_OutsideOneToThirtyDays_IsRejected(days: 31)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.WithdrawalPeriodTests.Create_EndingBeforeItStarts_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningCampaignTests.Create_KeepsASingleDayCampaignInclusiveAndTrimsItsName",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanCommandServiceTests.Register_ForLotOfAnotherRanch_IsNotFoundAndSavesNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_OutsideOneToThirtyDays_IsRejected(days: -1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationItemFeedLongerThanEightyCharactersIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.BoundedPlanSharingADayWithAnotherPlanIsRefused",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_OutsideOneToThirtyDays_IsRejected(days: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningCampaignTests.Create_WithABlankName_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_WithLeadDaysOutsideOneToThirty_AreRejected(leadDays: 31)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.PendingCattleCount_ForAnAnimalActivity_IsZeroOnceTheAnimalIsApplied",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.RecordApplication_ForAnotherAnimalOfThePlan_IsAConflictAndSavesNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.WithdrawalPeriodTests.Create_KeepsTheExplicitBoundsWithoutCalculatingThem",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.RemoteHerdCount_FollowsEveryPage",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.CloseBeforeRefusesAPlanThatIsAlreadyBounded",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationQuantityOutsideItsRangeIsRejected(kilograms: 100.5)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationQuantityOutsideItsRangeIsRejected(kilograms: -1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.BlankNameIsRejected(name: \"\")",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.PlanningResourceTransformTests.ActivityResourceKeepsItsContractFields",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.WithdrawalPeriodCommandServiceTests.Record_WithAnAnimalOfAnotherRanch_IsNotFoundAndSavesNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.PlanningResourceTransformTests.WithdrawalPeriodResourceKeepsItsContractFields",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.MissingStartIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_WithANonUtcDueInstant_IsRejectedAndKeepsNoFollowUp(daysAfterActivity: 7)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.RecordApplication_ForThePlannedAnimal_IsKeptByTheActivity",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_DueAtOrBeforeTheActivity_IsRejectedAndKeepsNoFollowUp(daysAfterActivity: -1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.Create_WithANonUtcSchedule_IsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.TargetDailyGainOutsideItsRangeIsRejected(gain: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.PlanWithItemsIsCreatedWithItsTrimmedNameAndOpenEnd",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.RecordApplication_ForAnotherAnimalThanThePlannedOne_IsRejectedAndRecordsNothing",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlanningReminderPolicyTests.IsDue_ForAPendingActivityFromNowUntilTheLeadTimeEnds_IsTrue(daysAhead: 1)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.WithdrawalPeriodCommandServiceTests.Record_WithoutClinicalPermission_IsForbidden",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_ForAnAnimalActivityInsideTheLeadTime_ListItsPendingAnimal",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanQueryServiceTests.CurrentPlan_BeforeTheFirstPlan_IsNotFound",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.PendingCattleCount_ForARanchActivity_IsTheHerdMinusTheDistinctAppliedAnimalsWithoutGoingNegative",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Resources.PlanningMessagesTests.ErrorMessageIsTheEnglishTextOfItsResource",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.PlanStartingBeforeAFuturePlanIsRefusedWhenItWouldCoverIt",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanQueryServiceTests.CurrentPlan_WithoutDate_UsesTheUtcDateOfTheClock",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanCommandServiceTests.Register_ChangingTheRation_EndsThePreviousPlanAndSavesTheNewOne",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanCommandServiceTests.Register_WithoutManagePermission_IsForbidden",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.EveryPublishedPlanningOperation_WorksWithDedicatedPostgresAndHttpDependencies",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_WithWholeDaysInRange_IsKept(days: 30)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityQueryServiceTests.GetActivity_OfAnotherRanch_IsNotFound",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.RationChangeEndsTheOpenPlanTheDayBeforeTheNewOne",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanQueryServiceTests.PlansOfAnUnknownLot_AreNotFound",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.Schedule_WithACampaignOfAnotherRanch_IsAConflict",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_OutsideTheLeadTimeOrBeforeNow_AreNotListed",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.RationQuantityOutsideItsRangeIsRejected(kilograms: 0)",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanSchedulerTests.BoundedPlanInsideAGapIsAccepted",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlanningReminderQueryServiceTests.Reminders_ForAnAnimalActivityAlreadyApplied_AreNotListed",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.PlannedActivityCommandServiceTests.RecordApplication_LinkedToAnInterventionOfAnotherAnimal_IsAConflict",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.EndBeforeStartIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.PlannedActivityTests.ScheduleFollowUp_DueAfterTheActivity_IsKeptByTheActivity",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.NutritionPlanTests.NameLongerThanEightyCharactersIsRejected",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Interfaces.Rest.StandalonePlanningApiTests.InvalidDatesQueriesAndUnknownRanches_RetainDomainErrors",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Application.NutritionPlanQueryServiceTests.PlansOfTheLot_ListNewestFirst",
+      "resultado": "Passed"
+    },
+    {
+      "nombre": "FiveSmartFarmCreators.Ichu.Platform.Tests.Planning.Domain.ReminderLeadTimeTests.Create_WithWholeDaysInRange_IsKept(days: 3)",
+      "resultado": "Passed"
+    }
+  ]
+}
