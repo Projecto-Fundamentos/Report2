@@ -42,6 +42,12 @@ Para la siguiente etapa se recomienda:
 
 La arquitectura modular, los siete Bounded Contexts y el Product Backlog de 71 historias proporcionan una base adecuada para evolucionar ICHU sin perder trazabilidad. La siguiente iteración debe convertir los supuestos de alto riesgo en experimentos medibles y actualizar las decisiones del dominio con la evidencia obtenida.
 
+### 5. Resultados de la entrega final
+
+ICHU cuenta con un portal web publicado y tres microservicios independientes disponibles por HTTPS. Planning conserva las 16 operaciones del contexto y aprobó 104 pruebas locales. Cattle Information y Dashboard Analytics publicaron comprobaciones de salud operativas. Las vistas de la aplicación documentan el registro de ganado, dispositivos, planificación sanitaria, reportes y suscripciones. [Implementación, pruebas y despliegue](./chapter05.md#534-sprint-4).
+
+Al cierre, el portal sigue usando el backend compartido como URL base. Quedan pendientes una prueba autenticada con datos de negocio contra los servicios independientes en la nube y la verificación en campo de las hipótesis de telemetría, alertas y sincronización. Las metas de mortalidad, precisión de sensores y autonomía requieren mediciones en un piloto.
+
 ## Video About-the-Team
 
 ### Propósito y contenido requerido
@@ -146,23 +152,16 @@ https://drive.google.com/file/d/15h2MLOWtvMBic0O97VnSMJxAeW9ZpUy2/view?usp=drive
 
 Estas evidencias complementan los resúmenes, análisis de entrevistas, User Personas y mapas incluidos en el Capítulo II.
 
-## Anexo F. Repositorio y organización del proyecto
+## Anexo F. Repositorios de la entrega final
 
-**Repositorio del informe**<br>
-Fuente versionada del Project Report y sus artefactos.<br>
-https://github.com/SmartFarm-8733/Report-SmartFarm
-
-**Organización**<br>
-Organización pública de GitHub de SmartFarm-8733.<br>
-https://github.com/SmartFarm-8733
-
-**README del repositorio**<br>
-Registro de versiones, colaboración, Student Outcome y navegación del informe.<br>
-https://github.com/SmartFarm-8733/Report-SmartFarm/blob/feature/conclusions/README.md
-
-**Informe completo**<br>
-Capítulos I-IV, conclusiones, bibliografía y anexos.<br>
-https://github.com/SmartFarm-8733/Report-SmartFarm/tree/feature/conclusions
+| Entregable | Fuente |
+| --- | --- |
+| Informe completo y evidencias | [Report2](https://github.com/Projecto-Fundamentos/Report2) |
+| Organización del equipo | [Projecto-Fundamentos](https://github.com/Projecto-Fundamentos) |
+| Backend compartido | [ichu-web-service](https://github.com/five-smart-farm-creators/ichu-web-service) |
+| Aplicación web | [ichu-web-app](https://github.com/five-smart-farm-creators/ichu-web-app) · [Portal publicado](https://ichu-smartfarm.web.app/) |
+| Planning | [ichu-planning-service](https://github.com/Projecto-Fundamentos/ichu-planning-service) |
+| Cattle Information y Dashboard Analytics | [ichu-microservice2](https://github.com/Projecto-Fundamentos/ichu-microservice2) |
 
 ## Anexo G. Fuentes de diagramas y artefactos versionados
 

@@ -50,6 +50,7 @@
 | Versión | Fecha   | Autor     | Descripción de modificación |
 |---------|---------|-----------|-----------------------------|
 | v1.0.0  | 9/12/26 | SmartFarm | TB1                         |
+| Entrega final | 04/12/2026 | SmartFarm | Correcciones del Sprint 3 y evidencia del Sprint 4. |
 
 # Student Outcome ABET
 
@@ -323,7 +324,7 @@ En el siguiente cuadro se describen las acciones y conclusiones del equipo duran
 
 5.3.3.8. Kanban Board
 
-5.3.4. Sprint 4
+[5.3.4. Sprint 4](./chapter05.md#534-sprint-4)
 
 5.3.4.1. Sprint Backlog 4
 
@@ -341,7 +342,7 @@ En el siguiente cuadro se describen las acciones y conclusiones del equipo duran
 
 5.3.4.8. Kanban Board
 
-5.4. MicroServices Deployment
+[5.4. MicroServices Deployment](./chapter05.md#54-microservices-deployment)
 
 5.4.1. Cloud Architecture Diagrams
 

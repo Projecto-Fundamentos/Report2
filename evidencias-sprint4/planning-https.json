@@ -1,0 +1,112 @@
+{
+  "fecha": "2026-12-03",
+  "url": "https://ichu-planning-service.onrender.com",
+  "autenticacion": "Sin cabecera Authorization",
+  "comprobaciones": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/health/live",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/swagger/index.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/openapi/contract.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/openapi/v1.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/lots/{lotId}/nutrition-plans",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/lots/{lotId}/nutrition-plans",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/lots/{lotId}/nutrition-plans/current",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planned-activities/{activityId}",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/planned-activities",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planned-activities/{activityId}/applications",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planned-activities/{activityId}/applications",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planned-activities/{activityId}/follow-ups",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planned-activities/{activityId}/follow-ups",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/calendar",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/planning-campaigns",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/planning-campaigns",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/planning-campaigns/{campaignId}",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/planning-reminders",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/withdrawal-periods",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/ranches/{ranchId}/withdrawal-periods",
+      "method": "POST",
+      "status": 401
+    }
+  ]
+}
