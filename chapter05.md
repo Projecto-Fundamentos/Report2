@@ -642,6 +642,16 @@ La entrega final de ICHU recoge la publicación del portal web y la extracción 
 | Documentar la aplicación web | Registrar los flujos visibles de hato, salud, producción y cuenta. | Portal en Firebase Hosting y capturas del 3 de diciembre. |
 | Completar evidencia de integración | Validar operaciones de negocio autenticadas sobre los servicios separados en la nube. | Pendiente de una corrida con credenciales y datos de prueba en ese entorno. |
 
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.1 Sprint Backlog 4 -->
+
+**Actualización del avance de Cattle Information y Dashboard Analytics (4 de diciembre de 2026).**
+
+| Trabajo | Criterio de cierre | Evidencia adicional |
+| --- | --- | --- |
+| Publicar Cattle Information y Dashboard Analytics | Disponer de un servicio HTTPS por contexto. | Dos proyectos desplegados con Docker en Render, documentación Swagger pública, comprobaciones de salud HTTP 200 y PostgreSQL compartido disponible. |
+| Completar evidencia de integración de estos dos contextos | Validar operaciones de negocio autenticadas en la nube. | Pruebas manuales en Swagger: 14 operaciones exitosas documentadas con capturas y dos escenarios negativos. Pendiente completar evidencias individuales de las demás operaciones. |
+
 #### 5.3.4.2 Development Evidence for Sprint Review
 
 | Componente | Cambio | Referencia |
@@ -662,6 +672,32 @@ La entrega final de ICHU recoge la publicación del portal web y la extracción 
 | Disponibilidad de Cattle Information y Dashboard Analytics | Render, HTTPS | Cada `GET /health` respondió `200`. El alcance de esta prueba es la comprobación de salud configurada por cada servicio. |
 
 [Resumen de la corrida local](./evidencias-sprint4/planning-pruebas.json) · [Comprobaciones HTTPS de Planning](./evidencias-sprint4/planning-https.json) · [Comprobaciones públicas del 4 de diciembre](./evidencias-sprint4/disponibilidad.json).
+
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.3 Testing Suite Evidence for Sprint Review -->
+
+##### Validaciones HTTP de Cattle Information y Dashboard Analytics
+
+Durante la revisión del 4 de diciembre de 2026 se efectuaron comprobaciones manuales mediante Swagger UI sobre los servicios desplegados en Render. Se utilizaron datos de prueba y autenticación Bearer de Firebase. Además de las operaciones exitosas descritas en la sección de ejecución, se registraron los siguientes escenarios negativos:
+
+| Caso | Resultado esperado y observado | Estado |
+| --- | --- | --- |
+| Solicitar el reporte ejecutivo sin una suscripción con exportación habilitada | HTTP 403 Forbidden; `DashboardAnalytics.ExportNotIncluded` | Conforme |
+| Consultar tendencias con una métrica no admitida | HTTP 400 Bad Request; `DashboardAnalytics.UnsupportedMetric` | Conforme |
+
+**Validación de restricción de exportación.**
+
+![Validación de restricción de exportación](./images/CHAPTER05/sprint-4/ichu-microservices/18_Validacion_suscripcion_403.png)
+
+El servicio rechaza la generación del reporte cuando el plan de prueba no incluye exportaciones.
+
+**Validación de métrica no admitida.**
+
+![Validación de métrica no admitida](./images/CHAPTER05/sprint-4/ichu-microservices/19_Validacion_metrica_400.png)
+
+La API informa que la métrica debe corresponder a una de las opciones admitidas por el servicio.
+
+Estas verificaciones son pruebas manuales de integración HTTP y no sustituyen una suite automatizada BDD con archivos `.feature`, trazabilidad a User Stories y commits de testing. No se declara una nueva ejecución automatizada de estos dos contextos.
 
 #### 5.3.4.4 Execution Evidence for Sprint Review
 
@@ -699,6 +735,103 @@ Las capturas del 3 de diciembre corresponden al portal de demostración. Muestra
 
 ![Comparación de planes Básico, Estándar y Pro](./images/CHAPTER05/sprint-4/13-planes.png)
 
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.4 Execution Evidence for Sprint Review -->
+
+##### Cattle Information — ejecución de operaciones de negocio
+
+El servicio Cattle Information fue validado mediante solicitudes HTTPS a su API REST. Las capturas muestran la URL solicitada, el código HTTP y el cuerpo de respuesta obtenido con datos de demostración. Se comprobó el registro, la consulta y modificación de animales, su ciclo de vida y la gestión de lotes. También se verificó la respuesta de la API interna de ganado utilizada para la integración.
+
+**Registro de ganado — HTTP 201 Created.**
+
+![Registro de ganado — HTTP 201 Created](./images/CHAPTER05/sprint-4/ichu-microservices/04_Registro_ganado_201.png)
+
+La API crea el animal y retorna su identificador y datos registrados.
+
+**Consulta de animal — HTTP 200 OK.**
+
+![Consulta de animal — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/05_Consulta_animal_200.png)
+
+La consulta devuelve el perfil del animal previamente registrado, incluida la estructura de información de dispositivo.
+
+**Actualización de animal — HTTP 200 OK.**
+
+![Actualización de animal — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/06_Actualizar_animal_200.png)
+
+La respuesta devuelve el registro con los datos modificados.
+
+**Cambio de etapa de vida — HTTP 200 OK.**
+
+![Cambio de etapa de vida — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/07_Etapa_vida_200.png)
+
+La respuesta registra el cambio de etapa y conserva el historial de periodos.
+
+**Desactivación de animal — HTTP 200 OK.**
+
+![Desactivación de animal — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/08_Baja_animal_200.png)
+
+El servicio registra la baja y devuelve el estado y motivo de salida.
+
+**Creación de lote — HTTP 201 Created.**
+
+![Creación de lote — HTTP 201 Created](./images/CHAPTER05/sprint-4/ichu-microservices/09_Crear_lote_201.png)
+
+La respuesta contiene el identificador, nombre y criterio del lote creado.
+
+**Consulta de lotes — HTTP 200 OK.**
+
+![Consulta de lotes — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/10_Consultar_lotes_200.png)
+
+La API devuelve los lotes registrados en la unidad productiva.
+
+**API interna del hato — HTTP 200 OK.**
+
+![API interna del hato — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/11_API_interna_herd_200.png)
+
+El endpoint interno devuelve registros de ganado con identificadores, fechas y datos de salida; esta interfaz permite el consumo de información por Dashboard Analytics.
+
+##### Dashboard Analytics — ejecución de operaciones de negocio
+
+Dashboard Analytics consume información de Cattle Information mediante HTTP/REST y consulta el backend de soporte para las dependencias de los demás contextos. Las pruebas sobre la API desplegada verificaron la disponibilidad de sus seis operaciones y el formato de sus respuestas. Los indicadores con ausencia de lecturas se mantienen como no disponibles en lugar de presentar valores inventados.
+
+**Indicadores del dashboard — HTTP 200 OK.**
+
+![Indicadores del dashboard — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/12_Dashboard_200.png)
+
+La API devuelve la estructura de indicadores del periodo y expresa la ausencia de información cuando corresponde.
+
+**Curva epidemiológica — HTTP 200 OK.**
+
+![Curva epidemiológica — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/13_Curva_epidemiologica_200.png)
+
+La consulta devuelve el periodo y la condición seleccionados; la captura informa que no existe un periodo de incubación configurado para esa condición.
+
+**Portfolio — HTTP 200 OK.**
+
+![Portfolio — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/14_Portfolio_200.png)
+
+El servicio devuelve el resumen de unidades productivas accesibles y sus indicadores disponibles.
+
+**Tendencias — HTTP 200 OK.**
+
+![Tendencias — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/15_Tendencias_200.png)
+
+Se obtiene la estructura de tendencia del lote para una métrica válida; la respuesta informa que no hay lecturas válidas.
+
+**Comparación de animal y lote — HTTP 200 OK.**
+
+![Comparación de animal y lote — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/16_Comparacion_animal_200.png)
+
+La API devuelve la estructura comparativa; no se acredita el cálculo con lecturas reales porque el conjunto de prueba carece de ellas.
+
+**Generación de reporte ejecutivo CSV — HTTP 200 OK.**
+
+![Generación de reporte ejecutivo CSV — HTTP 200 OK](./images/CHAPTER05/sprint-4/ichu-microservices/17_Reporte_CSV_200.png)
+
+Tras habilitar manualmente el plan Pro en la base de datos de demostración, la API ofrece un archivo descargable con tipo `text/csv`. Esta prueba no acredita una transacción de Stripe.
+
+En conjunto, las capturas acreditan 14 operaciones exitosas distintas: ocho de Cattle Information y seis de Dashboard Analytics. No constituyen una verificación exhaustiva de los cálculos epidemiológicos o de telemetría. Las capturas se obtuvieron en Swagger UI; queda pendiente complementar con Postman y el video demostrativo solicitado por la guía.
+
 #### 5.3.4.5 Microservices Documentation Evidence for Sprint Review
 
 Planning conserva 16 operaciones en 11 rutas de negocio. El contrato detalla parámetros, esquemas, respuestas y autenticación. [Swagger UI](https://ichu-planning-service.onrender.com/swagger/index.html) · [Contrato OpenAPI](https://ichu-planning-service.onrender.com/openapi/contract.json).
@@ -719,6 +852,57 @@ Planning conserva 16 operaciones en 11 rutas de negocio. El contrato detalla par
 
 El código de los servicios de ganado y analítica está en los proyectos [Cattle Information](https://github.com/Projecto-Fundamentos/ichu-microservice2/tree/main/Microservices/CattleInformation) y [Dashboard Analytics](https://github.com/Projecto-Fundamentos/ichu-microservice2/tree/main/Microservices/DashboardAnalytics).
 
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.5 Microservices Documentation Evidence for Sprint Review -->
+
+##### Cattle Information y Dashboard Analytics
+
+Ambos servicios exponen documentación interactiva OpenAPI mediante Swagger UI. El código de los controladores registra 12 operaciones de Cattle Information y seis de Dashboard Analytics, con rutas versionadas bajo `/api/v1`. Las rutas requieren las autorizaciones correspondientes según el contrato de cada servicio.
+
+| Servicio | Documentación publicada |
+| --- | --- |
+| Cattle Information | [Swagger UI](https://ichu2-cattle.onrender.com/swagger/index.html) |
+| Dashboard Analytics | [Swagger UI](https://ichu2-analytics.onrender.com/swagger/index.html) |
+| Backend de soporte | [Swagger UI](https://ichu2-platform.onrender.com/swagger/index.html) |
+
+**Contrato de Cattle Information** (rutas bajo `/api/v1`):
+
+| Método | Ruta | Acción |
+| --- | --- | --- |
+| POST | `/ranches/{ranchId}/cattle` | Registrar animal. |
+| GET | `/ranches/{ranchId}/cattle/{cattleId}` | Consultar animal. |
+| GET | `/ranches/{ranchId}/cattle` | Listar animales. |
+| PUT | `/ranches/{ranchId}/cattle/{cattleId}` | Actualizar animal. |
+| PATCH | `/cattle/{cattleId}` | Actualización parcial. |
+| PATCH | `/ranches/{ranchId}/cattle/{cattleId}/life-stage` | Cambiar etapa de vida. |
+| POST | `/ranches/{ranchId}/cattle/{cattleId}/deactivations` | Registrar baja. |
+| GET | `/internal/herd/{ranchId}` | Consultar datos del hato para integración. |
+| POST | `/ranches/{ranchId}/lots` | Crear lote. |
+| GET | `/ranches/{ranchId}/lots` | Consultar lotes. |
+| PUT | `/ranches/{ranchId}/lots/{lotId}/cattle/{cattleId}` | Asignar animal a lote. |
+| DELETE | `/ranches/{ranchId}/lots/{lotId}/cattle/{cattleId}` | Retirar animal de lote. |
+
+**Contrato de Dashboard Analytics** (rutas bajo `/api/v1`):
+
+| Método | Ruta | Acción |
+| --- | --- | --- |
+| GET | `/ranches/{ranchId}/dashboard` | Consultar indicadores. |
+| GET | `/ranches/{ranchId}/epidemiological-curves` | Consultar curva epidemiológica. |
+| GET | `/analytics/portfolio` | Consultar portafolio. |
+| GET | `/ranches/{ranchId}/reports/executive` | Exportar reporte ejecutivo. |
+| GET | `/ranches/{ranchId}/trends` | Consultar tendencias. |
+| GET | `/ranches/{ranchId}/trends/cattle/{cattleId}/comparison` | Comparar animal con lote. |
+
+Los identificadores de ruta corresponden a UUID. Los filtros, cuerpos de solicitud y esquemas de respuesta se consultan en Swagger. Las capturas de ejecución presentan ejemplos de respuestas JSON y CSV. El contrato de las 18 operaciones se identificó en los controladores; no todas cuentan con una captura individual en esta selección.
+
+**Documentación Swagger de Dashboard Analytics.**
+
+![Documentación Swagger de Dashboard Analytics](./images/CHAPTER05/sprint-4/ichu-microservices/03_Swagger_Analytics.png)
+
+La interfaz presenta las seis operaciones GET agrupadas por Dashboard, EpidemiologicalCurve, Portfolio, Reports y Trends.
+
+Repositorio: [ichu-microservice2](https://github.com/Projecto-Fundamentos/ichu-microservice2). Revisión de referencia: [`f550336`](https://github.com/Projecto-Fundamentos/ichu-microservice2/commit/f550336). No se atribuye a esta revisión un commit exclusivo de documentación sin corroborarlo.
+
 #### 5.3.4.6 Software Deployment Evidence for Sprint Review
 
 | Componente | Plataforma y verificación | HTTP al 4/12/2026 |
@@ -728,6 +912,36 @@ El código de los servicios de ganado y analítica está en los proyectos [Cattl
 | Planning | Render · [Health](https://ichu-planning-service.onrender.com/health) | `200` |
 | Cattle Information | Render · [Health](https://ichu2-cattle.onrender.com/health) | `200` |
 | Dashboard Analytics | Render · [Health](https://ichu2-analytics.onrender.com/health) | `200` |
+
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.6 Software Deployment Evidence for Sprint Review -->
+
+##### Despliegue de Cattle Information y Dashboard Analytics en Render
+
+Se configuró un Blueprint denominado `ichu2-microservices` conectado a la rama `main` de `Projecto-Fundamentos/ichu-microservice2`. El archivo `render.yaml` define tres servicios web con runtime Docker en la región Oregon. Cattle Information y Dashboard Analytics cuentan con proyectos desplegables separados y sus propias URLs HTTPS. El servicio `ichu2-platform` brinda las funcionalidades de soporte que aún no se extraen en esta versión.
+
+| Recurso | Función | Dirección |
+| --- | --- | --- |
+| ichu2-cattle | API de ganado y lotes | [Swagger](https://ichu2-cattle.onrender.com/swagger/index.html) |
+| ichu2-analytics | API de indicadores y reportes | [Swagger](https://ichu2-analytics.onrender.com/swagger/index.html) |
+| ichu2-platform | Backend de soporte | [Swagger](https://ichu2-platform.onrender.com/swagger/index.html) |
+| ichu2-db | Persistencia compartida PostgreSQL 17 | Instancia administrada en Render |
+
+**Blueprint de Render con servicios desplegados.**
+
+![Blueprint de Render con servicios desplegados](./images/CHAPTER05/sprint-4/ichu-microservices/01_Render_servicios_desplegados.png)
+
+La consola muestra los tres servicios con estado Deployed, runtime Docker y región Oregon.
+
+**Instancia PostgreSQL disponible.**
+
+![Instancia PostgreSQL disponible](./images/CHAPTER05/sprint-4/ichu-microservices/02_PostgreSQL_disponible.png)
+
+La consola registra la instancia ichu2-db, versión PostgreSQL 17 y estado Available. La captura no demuestra por sí sola una prueba de persistencia posterior a reinicios.
+
+La configuración utiliza `Services__PlatformUrl` para conectar los contextos con el backend de soporte y `Services__CattleUrl` para que Dashboard Analytics consuma Cattle Information. Se emplean variables de entorno para las conexiones y la configuración de Firebase sin publicar credenciales. Los servicios se configuraron con `/health` para comprobar disponibilidad.
+
+Referencia: [Blueprint render.yaml](https://github.com/Projecto-Fundamentos/ichu-microservice2/blob/main/render.yaml). El despliegue descrito corresponde a Render y no debe presentarse como un despliegue en Azure, AWS o Google Cloud.
 
 #### 5.3.4.7 Team Collaboration Insights during Sprint
 
@@ -743,6 +957,16 @@ El código de los servicios de ganado y analítica está en los proyectos [Cattl
 | --- | --- |
 | Verificado | Publicación HTTPS del portal, disponibilidad de los tres microservicios, contrato y pruebas locales de Planning. |
 | Por validar | Flujos de negocio autenticados en los tres servicios desplegados y consumo directo de los servicios independientes desde el portal. |
+
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.3.4.8 Kanban Board -->
+
+**Actualización complementaria: Cattle Information y Dashboard Analytics.**
+
+| Estado | Trabajo |
+| --- | --- |
+| Verificado | Ejecución manual documentada de 14 operaciones exitosas y dos validaciones negativas de Cattle Information y Dashboard Analytics en Render. |
+| Por validar | Evidencias individuales de las operaciones restantes, cálculos de analítica con telemetría real y consumo directo de estos servicios independientes desde el portal. |
 
 ## 5.4 MicroServices Deployment
 
@@ -761,6 +985,29 @@ Cliente API
 
 La configuración pública del portal conserva el backend compartido como URL base. Las tres publicaciones independientes pueden comprobarse desde sus propias URLs. [Configuración del portal](https://ichu-smartfarm.web.app/config.json).
 
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.4.1 Cloud Architecture Diagrams -->
+
+**Detalle complementario de la arquitectura de Cattle Information y Dashboard Analytics.**
+
+```text
+Cliente API
+  ├─ HTTPS → Cattle Information (ichu2-cattle)
+  └─ HTTPS → Dashboard Analytics (ichu2-analytics)
+                   └─ HTTPS / REST → Cattle Information
+
+Cattle Information ── HTTPS ──┐
+Dashboard Analytics ─ HTTPS ──┴─→ ichu2-platform (backend de soporte)
+Cattle Information ───────────┐
+ichu2-platform ───────────────┴─→ ichu2-db (PostgreSQL compartido)
+```
+
+Este detalle representa la arquitectura implementada para los dos contextos y no una migración completa del frontend a los microservicios.
+
 ### 5.4.2 Cloud Architecture Deployment
 
 Firebase Hosting sirve la aplicación Angular. El backend compartido y los servicios independientes se publicaron en Render. Planning usa Docker, un puerto configurado mediante `PORT` y PostgreSQL 17 con el esquema `planning`. Render usa `/health` para la comprobación de disponibilidad. Planning también publica `/health/live` para comprobar la respuesta del proceso. [Repositorio y configuración de Planning](https://github.com/Projecto-Fundamentos/ichu-planning-service) · [Configuración de Cattle Information y Dashboard Analytics](https://github.com/Projecto-Fundamentos/ichu-microservice2/blob/main/render.yaml).
+
+<!-- ICHU-CATTLE-ANALYTICS-EVIDENCE 5.4.2 Cloud Architecture Deployment -->
+
+Para Cattle Information y Dashboard Analytics se utilizó un Blueprint de Render con Docker, configuración de autenticación Firebase y una instancia PostgreSQL compartida con el backend de soporte. Dashboard Analytics realiza solicitudes REST a Cattle Information para consumir información del ganado. Los servicios se despliegan por separado, aunque la persistencia y ciertas dependencias de soporte todavía se comparten. Esta decisión permitió conservar las funcionalidades del sistema durante la extracción de los contextos, con el costo de mantener dependencias externas y una autonomía de datos limitada.
